@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>אוצר מילים למונדיאל – חלקי דיבור</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#1f2937;padding:24px}
+h1{margin:0 0 8px;font-size:28px}p{margin:0 0 20px;color:#6b7280}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.nav button{border:1px solid #dbe3ef;background:#fff;color:#1f2937;padding:10px 14px;border-radius:10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dbe3ef;border-radius:14px;min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;cursor:pointer}
+.card.revealed{background:#d1fae5;border-color:#0f766e}
+.hebrew{font-size:24px;direction:rtl;font-weight:700}
+.english{display:none;font-size:22px;font-weight:700;color:#0f766e}
+.card.revealed .hebrew{display:none}
+.card.revealed .english{display:block}
+</style>
+</head>
+<body>
+<h1>אוצר מילים למונדיאל – חלקי דיבור</h1>
+<p>השתמשו בלחצנים כדי לעבור בין חלקי הדיבור. לחצו על מילה בעברית כדי לחשוף את התרגום לאנגלית.</p>
+<div class="nav">
+<button onclick="showSet('nouns')">שמות עצם</button>
+<button onclick="showSet('verbs')">פעלים</button>
+<button onclick="showSet('adjectives')">תארים</button>
+<button onclick="showSet('time')">מילות זמן</button>
+<button onclick="revealAll()">חשוף הכול</button>
+<button onclick="hideAll()">הסתר הכול</button>
+</div>
+<div id="setTitle" style="font-weight:700;margin:0 0 14px;color:#0f766e"></div>
+<div class="grid" id="grid"></div>
+<script>
+const sets = {
+  nouns: [["מדינה","country"],["עיר","city"],["דגל","flag"],["מפה","map"],["קבוצה","team"],["שחקן","player"],["מאמן","coach"],["אצטדיון","stadium"],["כרטיס","ticket"],["משחק","match"],["כדור","ball"],["אירוע","event"],["קהל","crowd"],["אוטובוס","bus"],["רכבת","train"],["מלון","hotel"],["אוכל","food"],["מזג אוויר","weather"],["לוח זמנים","schedule"],["גביע","trophy"],["כותרת","headline"],["חדשות","news"],["כתבה","article"],["סיפור","story"],["עונש","penalty"],["מגרש","field"]],
+  verbs: [["לשחק","to play"],["לצפות","to watch"],["לטייל","to travel"],["ללכת","to go"],["לבקר","to visit"],["לתכנן","to plan"],["להגיע","to arrive"],["לעודד","to cheer"],["לקנות","to buy"],["לאכול","to eat"],["ללבוש","to wear"],["להתחיל","to start"],["לסיים","to finish"],["לנצח","to win"]],
+  adjectives: [["תחרותי","competitive"],["מהיר","fast"],["רועש","loud"],["מרגש","exciting"],["צפוף","crowded"],["מפורסם","famous"],["חשוב","important"],["בטוח","safe"],["קשה","difficult"],["בינלאומי","international"],["מוקדם","early"],["מאוחר","late"],["חזקה","strong"],["חלשה","weak"],["פיזי","physical"]],
+  time: [["לפני","before"],["במהלך","during"],["אחרי","after"],["ראשון","first"],["הבא","next"],["אז / אחר כך","then"],["סוף סוף","finally"]]
+};
+const labels = {nouns:'שמות עצם', verbs:'פעלים', adjectives:'תארים', time:'מילות זמן'};
+const grid = document.getElementById('grid');
+const title = document.getElementById('setTitle');
+let currentSet = 'nouns';
+function render(setName){ currentSet = setName; grid.innerHTML=''; title.textContent = labels[setName]; sets[setName].forEach(([h,e]) => { const c=document.createElement('div'); c.className='card'; c.innerHTML = '<div class="hebrew">'+h+'</div><div class="english">'+e+'</div>'; c.onclick = () => c.classList.toggle('revealed'); grid.appendChild(c); }); }
+function showSet(setName){ render(setName); }
+function revealAll(){ document.querySelectorAll('.card').forEach(c => c.classList.add('revealed')); }
+function hideAll(){ document.querySelectorAll('.card').forEach(c => c.classList.remove('revealed')); }
+render('nouns');
+</script>
+</body>
+</html>
